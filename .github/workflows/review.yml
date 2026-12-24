@@ -1,0 +1,17 @@
+# Lint-based PR review: inline comments from reviewdog, no AI, no tokens.
+# Template: saratrajan/ci-cd-templates (review-reviewdog.yml).
+name: Review
+
+on:
+  pull_request:
+
+concurrency:
+  group: review-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reviewdog:
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: saratrajan/ci-cd-templates/.github/workflows/review-reviewdog.yml@v1.3.0
